@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" role="img" aria-labelledby="title desc">
+<title id="title">ShopKart</title><desc id="desc">ShopKart shopping bag logo in purple and orange</desc>
+<defs>
+ <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+ <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+</defs>
+<g transform="translate(8 7)">
+ <path d="M31 30V23a20 20 0 0 1 40 0v8" fill="none" stroke="#6d28d9" stroke-width="8" stroke-linecap="round"/>
+ <path d="M17 34Q17 27 25 27H77Q85 27 85 35L91 84Q92 96 80 96H22Q10 96 11 84Z" fill="url(#bag)"/>
+ <path d="M31 57h45l-5 20H36z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="43" cy="85" r="4" fill="#fff"/><circle cx="68" cy="85" r="4" fill="#fff"/>
+ <path d="M18 92Q49 106 91 82" fill="none" stroke="url(#swoosh)" stroke-width="8" stroke-linecap="round"/>
+</g>
+<text x="116" y="76" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="800" letter-spacing="-2" fill="#17213c">Shop</text>
+<text x="260" y="76" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="800" letter-spacing="-2" fill="#6d28d9">Kart</text>
+<path d="M262 91Q320 103 382 85" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+</svg>
