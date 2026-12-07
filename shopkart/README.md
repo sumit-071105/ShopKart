@@ -1,71 +1,102 @@
-# ShopKart 3.0 — MERN e-commerce college demo
+# 🛒 ShopKart 4.0 – MERN Stack E-Commerce Platform
 
-This upgrade is built on the **ShopKart voice-reviews ZIP** and preserves the existing ratings, text reviews, and optional recorded voice reviews.
+A feature-rich, full-stack e-commerce web application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js), designed to provide a smooth and interactive online shopping experience.
 
-## Features — ShopKart 4.0 upgrade
-- Everything in the voice-review base: storefront, login, cart, wishlist, reviews, voice recordings, coupons, admin dashboard, Razorpay test checkout and Gemini assistant
-- Product comparison (up to four), recently viewed products and catalogue-based recommendations
-- Indian PIN code delivery estimator (demo estimate only; not connected to courier APIs)
-- Product questions and answers (customers ask; admin answers)
-- Loyalty points (1 point per ₹100 order) and demo points redemption (100 points = ₹100 demo value; not cash)
-- Customer notification centre for order and return updates
-- Return request workflow with admin approval/rejection/refund-status management (does not issue a real payment refund)
-- Scheduled flash sales with admin creation and discounted order pricing
-- Sales analytics, average order value and low-stock alerts
-- Responsive ShopKart storefront and original SVG logo
-- Product search, categories, sorting and pagination
-- Cart, customer sign-up/login, profile, order history and status-based order tracking
-- Persistent per-user wishlist
-- Star ratings, written reviews, voice reviews and helpful votes
-- Coupon validation and admin coupon management
-- Separate admin-only dashboard with products, inventory, order status, users, sales overview and low-stock list
-- Free **demo order** option (no real money)
-- Optional **Razorpay** checkout with test credentials (requires internet and credentials)
-- Optional **Gemini** product assistant (requires internet and API key)
+## ✨ Key Features
 
-## How to run on Windows in VS Code
-1. Extract the ZIP and open the inner `shopkart` folder in VS Code.
-2. Copy your **existing** `server/.env` into this project's `server` folder. Keep your old `MONGO_URI` and `JWT_SECRET` to retain existing data and logins. Add optional keys from `.env.example` as needed.
-3. Terminal 1:
-   ```
-   cd server
-   npm install
-   npm run dev
-   ```
-4. Terminal 2:
-   ```
-   cd client
-   npm install
-   npm run dev
-   ```
-5. Open http://localhost:5173
+- 🔐 **User Authentication** – User registration and login.
+- 🛍️ **Product Management** – Browse and explore products.
+- 🔎 **Product Discovery** – Search and discover products.
+- 🛒 **Shopping Cart** – Add, remove, and manage cart items.
+- ❤️ **Wishlist** – Save favourite products.
+- 📦 **Order Management** – Place and manage orders.
+- 🚚 **Order Tracking** – Track order status and delivery progress.
+- ❌ **Order Cancellation** – Cancel eligible processing orders.
+- ⭐ **Product Reviews** – Ratings and customer feedback.
+- 👨‍💼 **Admin Dashboard** – Manage products and orders.
+- 📱 **Responsive Design** – User-friendly interface across devices.
 
-**Important:** Do not run `npm run seed` against your existing MongoDB; the seed script may erase products or users. No seed command is required for an existing database. Do not commit `.env` or `node_modules` to GitHub.
+## 🛠️ Tech Stack
 
-## Admin access
-Existing admin users stay admin. New registrations are customers by default. Use an existing admin account; never give admin access to public sign-ups. Admin routes are checked server-side.
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend |
+| Node.js | Backend runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| JavaScript | Programming language |
+| CSS | Styling |
+| Git & GitHub | Version control |
 
-## Payments
-- The **demo order** button creates a simulated payment. It does **not** charge any money.
-- Razorpay requires `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `server/.env`. For college demonstration, use **test-mode** keys only. The server creates a Razorpay order, verifies payment signature, checks the captured payment and amount, and then records the order.
-- Payment flow is a **prototype** and is not production-hardened: stock/coupon updates are not fully transactional and failed post-payment stock updates require manual handling. Do not enable live payments without adding webhooks, reconciliation, MongoDB transactions/idempotency protections, refunds and security review.
+## 📁 Project Structure
 
-## AI assistant
-Set `GEMINI_API_KEY` in `server/.env` to enable AI recommendations. Default `GEMINI_MODEL=gemini-2.5-flash`. API usage may have quotas or charges. The API key stays on the backend.
+```text
+ShopKart/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── pages/
+│       ├── components/
+│       └── App.jsx
+│
+├── server/
+│   ├── routes/
+│   ├── controllers/
+│   └── models/
+│
+├── .gitignore
+└── README.md
+```
 
-## Existing data
-This ZIP contains **source code only**, not your database. It does not delete or replace existing MongoDB data. Copying the old `.env` ensures it connects to the same database. Product and review records remain in MongoDB.
+## ⚙️ Installation & Setup
 
-## Known limitations
-Order tracking reflects statuses manually set by the admin, not real courier tracking. Analytics summarize stored orders, not bank-settled revenue. Coupons are basic promotions. No email/SMS push notifications. External payment and Gemini services require keys and network access; they cannot work offline.
+### 1. Clone Repository
 
+```bash
+git clone https://github.com/sumit-071105/ShopKart.git
+cd ShopKart/shopkart
+```
 
-## ShopKart 4.0 feature notes and limitations
-- Product comparison compares current catalogue fields (price, category and stock); it is not a full technical-specification comparison engine.
-- Recommendations are rule-based using recently viewed product categories and order history, not a trained machine-learning model.
-- PIN delivery checker is a demo estimate and must not be treated as confirmed serviceability or courier tracking.
-- Loyalty redemption is a demo points balance; it is not a cash wallet or an automatic checkout payment method.
-- Return status updates are administrative workflow only. Actual refunds must be processed separately in the payment provider.
-- Flash sale prices are applied server-side for new demo/Razorpay orders while the flash sale is active.
-- Notifications are in-app only. There are no email, SMS or push notifications.
-- Razorpay and Gemini features require internet access and valid credentials. Use Razorpay test keys only for a college demo.
+### 2. Install Frontend Dependencies
+
+```bash
+cd client
+npm install
+```
+
+### 3. Install Backend Dependencies
+
+Open another terminal:
+
+```bash
+cd server
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create the required `.env` file in the server directory and configure your MongoDB connection and other required credentials.
+
+Never upload secret keys or passwords to GitHub.
+
+### 5. Run the Application
+
+Start the backend and frontend using the development scripts configured in their respective `package.json` files.
+
+## 🎯 Project Objective
+
+The objective of ShopKart is to develop a practical, scalable e-commerce platform that demonstrates full-stack web development, database integration, authentication, and real-world shopping workflows.
+
+## 👨‍💻 Developer
+
+**Sumit Singh**
+
+B.Tech – Computer Science Engineering
+
+GitHub: [sumit-071105](https://github.com/sumit-071105)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+**ShopKart 4.0 – Making Online Shopping Smarter.**
